@@ -1,0 +1,203 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.checkout {
+  @include container;
+  padding-block: $space-7 $space-10;
+
+  &--empty,
+  &--success {
+    text-align: center;
+    padding-block: $space-11;
+
+    h1 {
+      @include section-heading;
+      font-size: 24px;
+      margin-bottom: $space-3;
+    }
+
+    p {
+      color: $color-text-muted;
+      margin-bottom: $space-5;
+    }
+
+    button {
+      @include button-primary;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: $space-9;
+
+    @include respond($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__steps {
+    display: flex;
+    gap: $space-6;
+    margin-bottom: $space-7;
+    font-size: 13.5px;
+    color: $color-gray-600;
+
+    li {
+      font-weight: 600;
+      padding-bottom: $space-3;
+      border-bottom: 2px solid transparent;
+
+      span {
+        margin-right: 4px;
+      }
+
+      &.is-active {
+        color: $color-text;
+        border-color: $color-text;
+      }
+
+      &.is-done {
+        color: $color-gold-dark;
+      }
+    }
+  }
+
+  &__form {
+    h2 {
+      @include section-heading;
+      font-size: 19px;
+      margin-bottom: $space-5;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+    margin-bottom: $space-6;
+
+    @include respond($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text;
+
+    input,
+    select {
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      padding: $space-3 $space-3;
+      font-weight: 400;
+      outline: none;
+      transition: border-color $transition-fast;
+
+      &:focus {
+        border-color: $color-text;
+      }
+    }
+  }
+
+  &__form-actions {
+    display: flex;
+    gap: $space-3;
+  }
+
+  &__continue {
+    @include button-primary;
+  }
+
+  &__back {
+    @include button-outline-dark;
+  }
+
+  &__review-block {
+    margin-bottom: $space-5;
+    padding-bottom: $space-5;
+    border-bottom: 1px solid $color-border;
+
+    h3 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: $space-2;
+    }
+
+    p {
+      font-size: 14px;
+      color: $color-text-muted;
+    }
+  }
+
+  &__summary {
+    background: $color-gray-50;
+    border-radius: $radius-lg;
+    padding: $space-6;
+    align-self: start;
+
+    h2 {
+      @include section-heading;
+      font-size: 17px;
+      margin-bottom: $space-5;
+    }
+  }
+
+  &__summary-item {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-4;
+
+    img {
+      width: 48px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: $radius-sm;
+    }
+
+    p {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    span {
+      font-size: 12px;
+      color: $color-text-muted;
+    }
+  }
+
+  &__summary-price {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-text !important;
+  }
+
+  &__summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: $color-text-muted;
+    margin-bottom: $space-3;
+    padding-top: $space-3;
+    border-top: 1px solid $color-border;
+
+    &--total {
+      font-size: 16px;
+      font-weight: 700;
+      color: $color-text;
+    }
+  }
+}

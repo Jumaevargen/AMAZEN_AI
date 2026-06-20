@@ -1,0 +1,33 @@
+@import "../../styles/variables";
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-item {
+  border-bottom: 1px solid $color-border;
+
+  &__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-4 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: $color-text;
+    text-align: left;
+  }
+
+  &__body {
+    padding-bottom: $space-4;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: $color-text-muted;
+  }
+
+  &.is-open &__header {
+    color: $color-gold-dark;
+  }
+}

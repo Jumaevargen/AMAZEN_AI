@@ -1,0 +1,28 @@
+@import "../../styles/variables";
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: $color-text;
+
+    &:hover {
+      background: $color-gray-100;
+    }
+  }
+
+  span {
+    min-width: 32px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+}

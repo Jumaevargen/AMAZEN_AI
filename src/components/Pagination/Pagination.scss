@@ -1,0 +1,33 @@
+@import "../../styles/variables";
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: $space-8;
+
+  button {
+    min-width: 34px;
+    height: 34px;
+    border-radius: $radius-sm;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: $color-text;
+    transition: background $transition-fast, color $transition-fast;
+
+    &:hover:not(:disabled) {
+      background: $color-gray-100;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &.is-active {
+      background: $color-black;
+      color: $color-white;
+    }
+  }
+}

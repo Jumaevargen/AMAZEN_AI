@@ -1,0 +1,102 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.listing-page {
+  padding-bottom: $space-10;
+
+  &__banner {
+    margin-bottom: $space-7;
+  }
+
+  &__container {
+    @include container;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $space-5;
+    margin-bottom: $space-2;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    @include section-heading;
+    font-size: 30px;
+    text-transform: uppercase;
+  }
+
+  &__subtitle {
+    color: $color-text-muted;
+    font-size: 14px;
+    margin-top: $space-2;
+  }
+
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  &__select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    select {
+      appearance: none;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      padding: $space-2 $space-7 $space-2 $space-3;
+      font-size: 13px;
+      font-weight: 600;
+      color: $color-text;
+      background: $color-white;
+    }
+
+    svg {
+      position: absolute;
+      right: $space-2;
+      pointer-events: none;
+      color: $color-text-muted;
+    }
+  }
+
+  &__count {
+    font-size: 12.5px;
+    color: $color-text-muted;
+    margin-bottom: $space-6;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: $space-8;
+
+    @include respond($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__grid {
+    @include grid(4, $space-5);
+
+    @include respond($bp-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond($bp-sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__empty {
+    color: $color-text-muted;
+    font-size: 14px;
+    padding: $space-9 0;
+    text-align: center;
+  }
+}

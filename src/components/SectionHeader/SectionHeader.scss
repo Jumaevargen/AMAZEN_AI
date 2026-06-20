@@ -1,0 +1,27 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-5;
+
+  &__title {
+    @include section-heading;
+    font-size: 22px;
+  }
+
+  &__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: $color-text;
+
+    &:hover {
+      color: $color-gold-dark;
+    }
+  }
+}

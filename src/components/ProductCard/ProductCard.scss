@@ -1,0 +1,112 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+
+  &__media {
+    position: relative;
+    border-radius: $radius-md;
+    overflow: hidden;
+    background: $color-gray-100;
+    margin-bottom: $space-3;
+  }
+
+  &__image-link {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-base;
+    }
+  }
+
+  &:hover &__image-link img {
+    transform: scale(1.04);
+  }
+
+  &__badges {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-radius: $radius-sm;
+    color: $color-white;
+
+    &--new {
+      background: $color-text;
+    }
+
+    &--sale {
+      background: $color-red;
+    }
+  }
+
+  &__wishlist {
+    position: absolute;
+    top: $space-3;
+    right: $space-3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: $color-text;
+    transition: color $transition-fast, transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.06);
+    }
+
+    &.is-active {
+      color: $color-red;
+    }
+  }
+
+  &__name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: $color-text;
+    margin-bottom: $space-1;
+
+    &:hover {
+      color: $color-gold-dark;
+    }
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: $space-2;
+  }
+
+  &__price {
+    font-size: 14px;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__price-old {
+    font-size: 12.5px;
+    color: $color-gray-600;
+    text-decoration: line-through;
+  }
+}

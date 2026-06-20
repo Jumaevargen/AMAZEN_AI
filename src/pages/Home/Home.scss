@@ -1,0 +1,28 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.home {
+  @include container;
+  padding-block: $space-7 $space-10;
+  display: flex;
+  flex-direction: column;
+  gap: $space-9;
+
+  &__section--newsletter {
+    background: $color-cream;
+    border-radius: $radius-lg;
+    padding: $space-9 $space-6;
+  }
+
+  &__grid {
+    @include grid(5, $space-5);
+
+    @include respond($bp-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond($bp-sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

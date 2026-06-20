@@ -1,0 +1,124 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.contact {
+  @include container;
+  padding-block: $space-7 $space-10;
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: $space-9;
+
+    @include respond($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__info {
+    h1 {
+      @include section-heading;
+      font-size: 28px;
+      margin-bottom: $space-3;
+    }
+
+    p {
+      color: $color-text-muted;
+      font-size: 14.5px;
+      line-height: 1.7;
+      margin-bottom: $space-7;
+      max-width: 420px;
+    }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    margin-bottom: $space-7;
+
+    li {
+      display: flex;
+      gap: $space-3;
+      color: $color-gold-dark;
+
+      h3 {
+        font-size: 13px;
+        font-weight: 600;
+        color: $color-text;
+        margin-bottom: 2px;
+      }
+
+      span {
+        font-size: 13.5px;
+        color: $color-text-muted;
+      }
+    }
+  }
+
+  &__map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    height: 180px;
+    border-radius: $radius-lg;
+    background: $color-gray-100;
+    color: $color-text-muted;
+    font-size: 13px;
+  }
+
+  &__form {
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: $space-2;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      padding: $space-3;
+      font-weight: 400;
+      outline: none;
+      resize: vertical;
+      transition: border-color $transition-fast;
+
+      &:focus {
+        border-color: $color-text;
+      }
+    }
+
+    button {
+      @include button-primary;
+      width: 100%;
+      margin-top: $space-2;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+    margin-bottom: $space-5;
+
+    @include respond($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__full {
+    grid-column: 1 / -1;
+  }
+
+  &__confirm {
+    margin-top: $space-3;
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-gold-dark;
+    text-align: center;
+  }
+}

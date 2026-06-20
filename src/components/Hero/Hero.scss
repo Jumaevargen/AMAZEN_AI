@@ -1,0 +1,121 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.hero {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background-color: $color-black;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+
+  &--lg {
+    min-height: 460px;
+
+    @include respond($bp-md) {
+      min-height: 360px;
+    }
+  }
+
+  &--md {
+    min-height: 280px;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 9, 7, 0.78) 0%,
+      rgba(10, 9, 7, 0.4) 55%,
+      rgba(10, 9, 7, 0.05) 100%
+    );
+  }
+
+  &--center .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 9, 7, 0.2) 0%,
+      rgba(10, 9, 7, 0.7) 100%
+    );
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    padding: $space-9;
+    color: $color-white;
+
+    @include respond($bp-md) {
+      padding: $space-6;
+      max-width: 100%;
+    }
+  }
+
+  &--center &__content {
+    margin-inline: auto;
+    text-align: center;
+    max-width: 640px;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+    color: $color-sand;
+    margin-bottom: $space-3;
+  }
+
+  &__title {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: $space-4;
+    text-transform: uppercase;
+
+    @include respond($bp-md) {
+      font-size: 30px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: $color-text-on-dark-muted;
+    margin-bottom: $space-6;
+    max-width: 420px;
+  }
+
+  &__ctas {
+    display: flex;
+    gap: $space-3;
+    flex-wrap: wrap;
+  }
+
+  &--center &__subtitle {
+    margin-inline: auto;
+  }
+
+  &--center &__ctas {
+    justify-content: center;
+  }
+
+  &__cta {
+    &--primary {
+      @include button-primary;
+      background: $color-white;
+      border-color: $color-white;
+      color: $color-black;
+
+      &:hover {
+        background: $color-cream;
+      }
+    }
+
+    &--secondary {
+      @include button-outline-light;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.sale-banner {
+  background: linear-gradient(120deg, $color-red 0%, $color-red-dark 100%);
+  color: $color-white;
+
+  &__container {
+    @include container;
+    padding-block: $space-9;
+
+    h1 {
+      font-family: $font-heading;
+      font-size: 36px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: $space-2;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@import "../../styles/variables";
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: $color-text-muted;
+  margin-bottom: $space-5;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  a {
+    color: $color-text-muted;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  &__current {
+    color: $color-text;
+    font-weight: 500;
+  }
+
+  &__sep {
+    margin: 0 $space-1;
+    color: $color-gray-400;
+  }
+}

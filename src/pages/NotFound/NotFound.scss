@@ -1,0 +1,46 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.not-found {
+  @include container;
+  min-height: 60vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: $space-9;
+
+  @include respond($bp-lg) {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  &__code {
+    font-family: $font-heading;
+    font-size: 64px;
+    font-weight: 800;
+    color: $color-gold;
+  }
+
+  h1 {
+    @include section-heading;
+    font-size: 26px;
+    margin: $space-3 0;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 14.5px;
+    margin-bottom: $space-6;
+  }
+
+  a {
+    @include button-primary;
+  }
+
+  &__image img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+}
